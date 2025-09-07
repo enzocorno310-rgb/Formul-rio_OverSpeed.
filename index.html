@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário - Mecânica OverSpeed</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: #000;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .form-container {
+      background: #111;
+      padding: 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 0 25px rgba(0,177,195,0.5);
+      animation: slideUp 1s ease-in-out;
+      text-align: center;
+    }
+    h2 {
+      color: #00b1c3;
+      margin-bottom: 25px;
+    }
+    .logo {
+      width: 120px;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 25px;
+      border: 1px solid #00b1c3;
+      background: #1a1a1a;
+      color: #fff;
+      margin-bottom: 15px;
+      transition: 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #00e6ff;
+      box-shadow: 0 0 10px #00b1c3;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      border-radius: 30px;
+      border: none;
+      background: #00b1c3;
+      color: #000;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #00e6ff;
+      box-shadow: 0 0 15px #00b1c3;
+    }
+    #mensagem {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    @keyframes slideUp {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <!-- Logo atualizado -->
+    <img src="https://media.discordapp.net/attachments/1020436633746690118/1412557188249030817/image.png" alt="Logo OverSpeed" class="logo">
+
+    <h2>Trabalhe Conosco</h2>
+    <form id="form-overspeed">
+      <!-- Perguntas in-game -->
+      <label for="nome_game">Nome (in-game):</label>
+      <input type="text" id="nome_game" name="nome_game" required>
+
+      <label for="telefone_game">Telefone (in-game):</label>
+      <input type="text" id="telefone_game" name="telefone_game" required>
+
+      <label for="id_game">ID do jogo:</label>
+      <input type="text" id="id_game" name="id_game" required placeholder="Digite seu ID (sem limite de números)">
+
+      <label for="discord">Discord (nick completo):</label>
+      <input type="text" id="discord" name="discord" required placeholder="Ex: Enzo#1234 ou @Enzo">
+
+      <!-- Perguntas reais -->
+      <label for="nome">Nome completo:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="idade">Idade:</label>
+      <input type="number" id="idade" name="idade" required>
+
+      <label for="telefone">Telefone/WhatsApp:</label>
+      <input type="text" id="telefone" name="telefone" required>
+
+      <label for="email">E-mail:</label>
+      <input type="email" id="email" name="email">
+
+      <label for="experiencia">Possui experiência em mecânica?</label>
+      <select id="experiencia" name="experiencia" required>
+        <option value="">Selecione...</option>
+        <option value="Sim">Sim</option>
+        <option value="Não">Não</option>
+      </select>
+
+      <label for="habilidades">Principais habilidades:</label>
+      <textarea id="habilidades" name="habilidades" rows="3"></textarea>
+
+      <label for="motivo">Por que deseja trabalhar conosco?</label>
+      <textarea id="motivo" name="motivo" rows="3"></textarea>
+
+      <button type="submit">Enviar inscrição</button>
+    </form>
+    <p id="mensagem"></p>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxUYkQZM7dqgdYclrrzunq_1EhlT-_enqiJ706MC9qaM66iqBzyEAvRYgzzd4HW3r3pvA/exec"; // cole seu link do Apps Script
+    const form = document.getElementById("form-overspeed");
+    const mensagem = document.getElementById("mensagem");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      fetch(scriptURL, { method: "POST", body: new FormData(form)})
+        .then(response => {
+          mensagem.innerHTML = "✅ Inscrição enviada com sucesso!";
+          mensagem.style.color = "#00ffcc";
+          form.reset();
+        })
+        .catch(error => {
+          mensagem.innerHTML = "❌ Erro ao enviar. Tente novamente.";
+          mensagem.style.color = "red";
+        });
+    });
+  </script>
+</body>
+</html>
